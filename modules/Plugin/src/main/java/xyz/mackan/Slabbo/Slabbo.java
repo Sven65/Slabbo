@@ -138,8 +138,8 @@ public class Slabbo extends JavaPlugin {
 		// Bukkit.getLogger().info(String.format("Package name is %s", packageName));
 
 		String internalsName = ServerVersion.isSameOrLater(1, 14, 0)
-			? "Modern"
-			: "v" + MinecraftVersion.from(bukkitVersion).bukkitVersion.getVersion();
+				? "Modern"
+				: ServerVersion.getLegacyVersion();
 
 
 		// TODO: Move this to debug in config
@@ -155,7 +155,7 @@ public class Slabbo extends JavaPlugin {
 			Bukkit.getServicesManager().register(SlabboAPI.class, api, this, ServicePriority.Highest);
 			Bukkit.getServicesManager().register(SlabboItemAPI.class, itemApi, this, ServicePriority.Highest);
 			Bukkit.getServicesManager().register(ISlabboSound.class, slabboSound, this, ServicePriority.Highest);
-			
+
 		} catch (ClassNotFoundException | InstantiationException | IllegalAccessException | ClassCastException exception) {
 			exception.printStackTrace();
 			Bukkit.getLogger().log(Level.SEVERE, "Slabbo could not find a valid implementation for this server version.");
